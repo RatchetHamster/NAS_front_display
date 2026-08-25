@@ -105,7 +105,7 @@ def get_screen_info_3():
     return info
 
 def get_screen_info_4():
-    host1 = '192.168.0.82'
+    host1 = '192.168.1.37'
     status1 = is_pi_online(host1)
     info = f'{"AudioPi": <11}{status1}\n'
     return info
