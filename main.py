@@ -105,8 +105,8 @@ def get_screen_info_3():
     return info
 
 def get_screen_info_4():
-    info = f'{"CCTV Backup": <11}{get_service_status("cctv-backup")}\n'
-    info += f'{"CCTV Timer": <11}{get_service_status("cctv-backup","timer")}\n'
+    info = f'{"Vid backup": <11}{get_service_status("cctv-backup")}\n'
+    info += f'{"Vid Timer": <11}{get_service_status("cctv-backup","timer")}\n'
     host1 = '192.168.1.37'
     status1 = is_pi_online(host1)
     info += f'{"AudioPi": <11}{status1}\n'
