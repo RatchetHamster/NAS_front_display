@@ -57,9 +57,9 @@ def get_HDD_usage(path_to_hdd):
         logging.error(f'Something went wrong getting HDD usage: {path_to_hdd}')
         return 'ERR'
         
-def get_service_status(service):
+def get_service_status(service,service_extension='service'):
     try:
-        return subprocess.run(['systemctl', 'is-active', f'{service}.service'], capture_output=True, text=True).stdout.strip().capitalize()
+        return subprocess.run(['systemctl', 'is-active', f'{service}.{service_extension}'], capture_output=True, text=True).stdout.strip().capitalize()
     except:
         logging.error(f'Something went wrong getting service status: {service}')
         return 'ERR'
@@ -105,12 +105,12 @@ def get_screen_info_3():
     return info
 
 def get_screen_info_4():
+    info = f'{"CCTV Backup": <11}{get_service_status("cctv-backup")}\n'
+    info += f'{"CCTV Timer": <11}{get_service_status("cctv-backup","timer)}\n'
     host1 = '192.168.1.37'
     status1 = is_pi_online(host1)
-    info = f'{"AudioPi": <11}{status1}\n'
+    info += f'{"AudioPi": <11}{status1}\n'
     return info
-
-
 
 
 def draw_frame(device, info, font1):
